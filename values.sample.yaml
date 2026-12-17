@@ -59,6 +59,22 @@ annotations: {}
 serviceAccount:
   create: true
   annotations: {}
+  # To let Structural sign in to SQL Server as a Microsoft Entra ID workload
+  # identity on AKS, without a stored password, annotate the service account
+  # with the client ID of the managed identity or app registration:
+  #
+  # annotations:
+  #   azure.workload.identity/client-id: "<client ID>"
+  #
+  # The web server and worker pods also need the label
+  # azure.workload.identity/use: "true", under tonicai.web_server.pod.labels and
+  # tonicai.worker.pod.labels. For a SQL Server outside of Azure SQL, list its
+  # name in the environment of both, under tonicai.web_server.env and
+  # tonicai.worker.env. The list replaces the default, *.database.windows.net:
+  #
+  # TONIC_SQL_SERVER_MANAGED_IDENTITY_HOSTS: "*.database.windows.net,sql01.example.com"
+  #
+  # see: https://azure.github.io/azure-workload-identity/docs/topics/service-account-labels-and-annotations.html
   # Allows attaching arbitrary roles and clusteroles to the structural service
   # account. This allows managing RBAC grants to the Structural installation
   # outside of this helm chart. For RBAC grants that Structural uses, please
